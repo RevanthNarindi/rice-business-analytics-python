@@ -139,7 +139,6 @@ Rice-Business-Analytics/
 ├── 04_Documentation/
 │   ├── 01_Project_Documentation.docx
 │   ├── 02_Project_Documentation.pdf
-│   └── 03_Data_Dictionary.xlsx
 │
 └── 05_Output/
     ├── rice_data_cleaning_report.txt
