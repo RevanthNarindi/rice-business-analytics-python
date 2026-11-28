@@ -1,0 +1,24 @@
+PROJECT REQUIREMENTS – RICE BUSINESS ANALYTICS
+
+1. BUSINESS REQUIREMENTS
+- Analyse the rice market across different regions and rice varieties.
+- Evaluate market demand and supply patterns.
+- Identify regions experiencing supply shortages or surpluses.
+- Analyse rice price trends over time.
+- Compare demand, supply, and pricing across rice varieties.
+- Understand import and export activity across regions.
+- Explore the relationship between climate conditions and rice market performance.
+- Provide insights to support business planning and market-related decisions.
+
+2. FUNCTIONAL REQUIREMENTS
+- Clean and prepare the raw rice market dataset.
+- Handle missing values, duplicate records, and inconsistent data.
+- Validate data quality after cleaning.
+- Perform exploratory data analysis using Python.
+- Calculate key business metrics, including average price, total demand, total supply, and supply coverage.
+- Analyse year-wise, quarterly, and monthly trends.
+- Provide interactive filters for Year, Month, Region, Rice Variety, and Trade Type.
+- Support navigation across five dashboard pages.
+- Provide interactive charts with hover information and cross-filtering.
+- Allow users to clear all selected filters.
+- Export all five dashboard pages into a single PDF file.

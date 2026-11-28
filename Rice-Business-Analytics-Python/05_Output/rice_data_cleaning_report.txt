@@ -1,0 +1,57 @@
+============================================================
+RICE MARKET DATA CLEANING REPORT
+============================================================
+
+--- 1. INITIAL ANALYSIS ---
+Shape (rows, columns): (1020, 10)
+Columns: ['Rice_ID', 'Region', 'Rice_Type', 'Price_per_kg', 'Demand_Tons', 'Supply_Tons', 'Rainfall_mm', 'Temperature_C', 'Import_Export', 'Date']
+Fully duplicated rows: 20
+Duplicated Rice_ID values: 34
+
+--- 2. RICE_ID ---
+Rows removed (blank Rice_ID): 16
+Rows removed (duplicate Rice_ID): 19
+Rice_ID is unique: True | Rows now: 985
+
+--- 3. REGION ---
+Region: 145 missing values filled | clean values: ['East', 'North', 'South', 'West']
+
+--- 4. RICE_TYPE ---
+Rice_Type: 178 missing values filled | clean values: ['Basmati', 'Brown', 'Jasmine', 'White']
+
+--- 5. NUMERICAL COLUMNS ---
+Price_per_kg: 24 missing/invalid values filled with median by Rice_Type
+Demand_Tons: 23 missing/invalid values filled with median by Rice_Type
+Supply_Tons: 15 missing/invalid values filled with median by Rice_Type
+Rainfall_mm: 15 missing/invalid values filled with median by Rice_Type
+Temperature_C: 15 missing/invalid values filled with median by Rice_Type
+
+--- 6. IMPORT_EXPORT ---
+Import_Export: 214 missing values filled using ffill/bfill | values: ['Export', 'Import']
+
+--- 7. DATE ---
+Missing dates before reconstruction: 15
+Pattern check: 0 mismatches out of 970 existing dates
+Dates reconstructed from Rice_ID sequence: 15
+Gaps in the calendar (>1 day between consecutive records): 15
+Dates with no record: 19-06-2023, 25-06-2023, 07-12-2023, 04-01-2024, 06-02-2024, 13-03-2024, 02-06-2024, 05-09-2024, 21-12-2024, 17-02-2025, 17-04-2025, 05-05-2025, 16-06-2025, 06-07-2025, 10-09-2025
+(Gap rows were NOT invented - those Rice_IDs don't exist in the raw data.)
+Date range: 01-01-2023 to 26-09-2025
+
+--- 8. CALENDAR COLUMNS ADDED ---
+Added: Year, Quarter, Month_Number, Month_Name, Month_Year, Day, Day_Name, Weekday_Weekend, Week_Number
+
+--- 9. FINAL VALIDATION ---
+Original rows: 1020 | Cleaned rows: 985 | Removed: 35
+Remaining NULL values: 0
+Duplicate rows: 0 | Duplicate Rice_ID: 0
+Region categories: ['East', 'North', 'South', 'West']
+Rice_Type categories: ['Basmati', 'Brown', 'Jasmine', 'White']
+Import_Export categories: ['Export', 'Import']
+
+Outlier check (IQR rule, records kept):
+  Price_per_kg: 48 outliers (valid range 22.59 to 78.47)
+  Demand_Tons: 24 outliers (valid range 227.88 to 775.85)
+  Supply_Tons: 7 outliers (valid range 168.88 to 797.15)
+  Rainfall_mm: 12 outliers (valid range 72.52 to 324.76)
+  Temperature_C: 10 outliers (valid range 16.16 to 43.25)
